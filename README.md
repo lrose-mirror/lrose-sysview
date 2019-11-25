@@ -82,29 +82,27 @@ If you use bash, you would set the following in the .bashrc file:
 
 ## Building
 
+The compiled jar files are checked in with this repo. So you should not need to perform a build.
+
+But if you want to perform a build, you can perform the following steps.
+
 Run:
 
 ```
   cd java/src/edu/ucar/rap/sysview/apps/sysview
   ant dist
 ```
-or:
+
+This will install the jar files in:
 
 ```
-  cd java/src/edu/ucar/rap/sysview/apps/sysview
-  ant tar
+  ~/git/lrose-sysview/java/dist/signed/
 ```
 
-Note: Either of these targets will require you to enter the jar signing password.
+Note: Building these targets will require you to enter the jar signing password.
 The password is intentionally NOT checked in to the build files but
 can be obtained verbally from any Java developer in RAL.
 
-Note: In either case, the files produced (jars or tar) will be in the 
-following directory:
-
-```
-  java/dist/signed
-```
 
 ## Creating this repo from RAL CVS
 
