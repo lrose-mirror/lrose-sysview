@@ -1,0 +1,16 @@
+Installing ant-contrib
+----------------------
+
+The following is the link for the ant contribs:
+
+  http://ant-contrib.sourceforge.net/
+
+After download ant-contrib-1.0b2-bin.tar.gz, and untarring, the file
+
+  ant-contrib.jar
+
+must be manually copied to the:
+
+  $ANT_HOME/lib
+
+directory.

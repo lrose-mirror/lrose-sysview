@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+
+<blockinfo>
+
+  <meta>
+
+    <contributors>
+      <author name="Troy Sandblom" email="sandblom@ucar.edu"/>
+    </contributors>
+
+  </meta>
+
+  <!-- services that are offered by this block -->
+  <services>
+    <service name="edu.ucar.rap.fido.server.avalon.FIDODataService" version="1.0" />
+  </services>
+
+  <dependencies>
+    <dependency>
+      <role>org.apache.cornerstone.services.Scheduler</role>
+      <service name="org.apache.cornerstone.services.Scheduler" version="1.0"/>
+    </dependency>
+    <dependency>
+      <role>org.apache.cornerstone.services.Store</role>
+      <service name="org.apache.cornerstone.services.Store" version="1.0"/>
+    </dependency>
+    <dependency>
+      <role>org.apache.cornerstone.services.connection.ConnectionManager</role>
+      <service name="org.apache.cornerstone.services.connection.ConnectionManager"
+               version="1.0"/>
+    </dependency>
+    <dependency>
+      <role>org.apache.cornerstone.services.sockets.SocketManager</role>
+      <service name="org.apache.cornerstone.services.sockets.SocketManager" version="1.0"/>
+    </dependency>
+  </dependencies>
+</blockinfo>

@@ -1,0 +1,137 @@
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+<!-- ** Copyright UCAR (c) 1992 - 2012 -->
+<!-- ** University Corporation for Atmospheric Research(UCAR) -->
+<!-- ** National Center for Atmospheric Research(NCAR) -->
+<!-- ** Research Applications Laboratory(RAL) -->
+<!-- ** P.O.Box 3000, Boulder, Colorado, 80307-3000, USA -->
+<!-- ** 2012/9/24 14:49:13 -->
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4.79 [en] (X11; U; Linux 2.4.18-24.7.xsmp i686) [Netscape]">
+
+</head>
+<body bgcolor="#FFFFFF">
+
+This package contains a configuration architecture (CA) which allows any GUI implementation (e.g. Swing, JSP) to retrieve, display, and allow updates of display-configuration settings
+in a generic and polymorphic way.  The CA also contains validation rules restricting user entries, and the logic to validate these entries.  Thus, component state, contents, and validation
+are all handled by the CA. GUI implementations are responsible only for displaying configuration interfaces in an implementation-specific way (for instance, using HTML vs. Swing), and for passing
+user selections to the CA.
+<p>
+<b>I. ConfigSetting</b><br>
+<b>II. CSGroup</b><br>
+<b>III. GUI interaction with configuration architecture</b><br>
+<b>IV. Class diagram</b><br>
+<b>V. Association diagram</b><br>
+<b>VI. Sequence diagram</b><br>
+
+<P>
+
+<b>I. ConfigSetting</b>
+<br>
+A ConfigSetting (or "CS") represents a GUI component associated with a single configurable parameter. For example, a CS may represent a GUI component for selecting the color of contour lines displayed in a certain graphic.  A CS is not tied to any specific GUI implementation (e.g. - Swing, JSP).  It simply provides the information needed to display and validate a GUI component in any GUI implementation.
+<P>
+The three basic types of CS's are:  <code>ListConfigurationSetting</code> for displaying selection lists and radio button groups, <code>TextConfigurationSetting</code> for displaying text input fields, and <code>BooleanConfigurationSetting</code> for displaying checkboxes.  Each CS contains the following information:
+<P>
+<UL>
+<LI> ID:  A unique string identifying this CS.
+
+<LI> Visibility:  A boolean indicating whether this component is visible to the user (true) or not (false).
+
+<LI> Label: A short, display-friendly string describing the function of this component (e.g. "Font size", "Line color").
+
+<LI> Allowed values: A map of values allowed for this component.  The map associates a value's <b>id</b> with its <b>display string</b> - for instance, the id '1' and the display string 'One'.  For TextCS, this map will be empty (for empty text fields) or contain a single entry (for text fields with a default value).  For BooleanCS, this map will contain a single entry ('true' or 'false'), representing the "selected" state of the component.
+
+<LI> Active values: A list of value <b>ids</b> representing those values which are currently displayable to the user.  This may be a subset of the allowed values.
+
+<LI> Selected values: A list of value <b>ids</b> "selected" by the user. For ListCS, this is a list of value id's representing the list choices currently selected.  For TextCS, this is a single-entry list containing the string entered by the user.  For BooleanCS, this is a single-entry list containing 'true' (selected) or 'false' (deselected).
+
+<LI> ConfigSettingRestriction:  A class which defines restrictions on selected values.  It is used by the CA to validate user entries.  See the <code>ConfigRestriction</code> class.
+</UL>
+
+A GUI implementation uses the information listed above, along with the type of CS (List, Text, Boolean), to display a GUI component.
+<P>
+<b>II. CSGroup</b>
+<br>
+Every CS is contained in a CSGroup.  A CSGroup contains a set of (one or more) CS's in a logical configuration set - for instance, a "Font" CSGroup would contain a set of CS's which determine the various attributes of a Font.  A CSGroup contains a label describing the function of the group as a whole (e.g. "Font"), and a boolean indicating whether this group is visible to the user.
+While each CS contains a ConfigSettingRestriction for validating its own state, a CSGroup contains logic for validating the group as a whole by comparing the states of its member CS's.
+For example, a CSGroup might: deselect <i>CSx</i> when <i>CSy</i> is selected; specify that an entry in <i>CSx</i> is invalid if <i>CSy</i> has no selected value; alter the list of
+active values for <i>CSx</i> when <i>CSy</i> is selected.
+<p>
+A CSGroup can also contain child CSGroups within it, thus forming a nested tree of CSGroups:
+<br>
+<pre>
+        Top-level CSGroup "Contour", which contains:
+
+                  CS "Visible": Boolean CS representing contour line visibility
+
+                  CS "Max value": Text CS representing contour line maximum value
+
+                  CSGroup "Font", which contains:
+
+                          CS "Color": List CS representing possible Font colors
+
+                          CS "Face": List CS representing possible Font faces
+
+                          CS "Size": List CS representing possible Font sizes
+
+                          CSGroup "FontStyle", which contains:
+
+                                  CS "Plain": Boolean CS representing "plain style" font
+
+                                  CS "Bold": Boolean CS representing "bold style" font
+
+                                  CS "Italic": Boolean CS representing "italic style" font
+</pre>
+
+<b>III. GUI interaction with configuration architecture</b>
+<br>
+A GUI implementation interacts <i>only with the top-level CSGroup</i>.  When a GUI implementation requests a certain CS from the top-level CSGroup, this top-level group
+may retrieve the CS from its list of CS's, or from a child group.  When a GUI submits an updated CS to the top-level CSGroup for validation, this top-level group may in
+turn pass responsibility for validation to the child group which contains the CS in question.
+<P>
+A GUI implementation performs the following steps to submit user entries:
+<P>
+<OL>
+        <LI>Call updateValues on the top-level CSGroup, passing in a CS id and a list of newly-selected values.
+           The top-level CSGroup will find the appropriate CS in its tree of CSGroups and will cause this
+           CS's selected values to be updated.  This step can be repeated for any number of GUI components.
+         <p>
+        <LI>Call commit on the top-level CSGroup.  This will cause the entire tree to be validated.
+<pre>
+
+- If the entire tree is valid, the top-level CSGroup automatically caches the
+new, valid state of the tree.
+
+- If any CS's are in an invalid state, or if any CSGroup determines that a set
+of CS's are invalid in relation to each other, the CSGroup tree reverts to the
+state it was in before step 1 and throws a ConfigException. The GUI will then:
+
+2a. Catch the ConfigException and display its message to the user.
+2b. Re-display the (reverted) top-level CSGroup
+</pre>
+        <LI>If validation succeeded, submit the updated top-level CSGroup to the appropriate processor.
+</OL>
+<br>
+<b>IV. Class diagram</b>
+<br>
+The following shows the main class relationships in the CA.
+<br>
+<h2><img SRC="doc-files/class_diagram.gif"></h2>
+
+<b>V. Association diagram</b>
+<br>
+The following shows the class diagram with associations among classes highlighted.
+<h2><img SRC="doc-files/assoc_diagram.gif"></h2>
+
+<b>VI. Sequence diagram</b>
+<br>
+The following shows a sequence diagram detailing the main interactions between the GUI implementation and the top-level CSGroup.
+<h2><img SRC="doc-files/sequence_diagram.gif"></h2>
+
+</body>
+</html>
+
+

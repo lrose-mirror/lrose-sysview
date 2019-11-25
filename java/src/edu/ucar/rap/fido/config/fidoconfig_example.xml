@@ -1,0 +1,157 @@
+<?xml version="1.0"?>
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+<!-- ** Copyright UCAR (c) 1992 - 2012 -->
+<!-- ** University Corporation for Atmospheric Research(UCAR) -->
+<!-- ** National Center for Atmospheric Research(NCAR) -->
+<!-- ** Research Applications Laboratory(RAL) -->
+<!-- ** P.O.Box 3000, Boulder, Colorado, 80307-3000, USA -->
+<!-- ** 2012/9/5 16:39:44 -->
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+<!DOCTYPE fidoconfig [
+<!ELEMENT fido (configure, log, datasource, hostmap, database-connection, file-location, server)>
+<!ELEMENT configure (configure-entry)*>
+<!ELEMENT configure-entry (#PCDATA)>
+<!ATTLIST configure-entry order CDATA #REQUIRED>
+<!ELEMENT datatype (datatype-entry)*>
+<!ELEMENT datatype-entry (#PCDATA)>
+<!ATTLIST datatype-entry source (FILE|DB) #REQUIRED>
+<!ELEMENT hostmap (hostmap-entry)*>
+<!ELEMENT hostmap-entry (hostmap-command, hostmap-datatype, hostmap-host) >
+<!ELEMENT hostmap-command (#PCDATA)>
+<!ELEMENT hostmap-datatype (#PCDATA)>
+<!ELEMENT hostmap-host (#PCDATA)>
+<!ELEMENT database-connection (database-connection-entry)*>
+<!ELEMENT database-connection-entry (database-connection-name, database-connection-user,
+                                     database-connection-password, database-connection-host,
+                                     database-connection-dbname)>
+<!ATTLIST database-connection-entry archive (true|false) "false">
+<!ELEMENT database-connection-name (#PCDATA)>
+<!ELEMENT database-connection-user (#PCDATA)>
+<!ELEMENT database-connection-password (#PCDATA)>
+<!ELEMENT database-connection-host (#PCDATA)>
+<!ELEMENT database-connection-dbname (#PCDATA)>
+<!ELEMENT log (log-level, log-to*)>
+<!ELEMENT log-level (#PCDATA)>
+<!ELEMENT log-to (#PCDATA)>
+<!ELEMENT file-location (file-location-entry)*>
+<!ELEMENT file-location-entry (#PCDATA)>
+<!ATTLIST file-location-entry datatype CDATA #REQUIRED type CDATA>
+<!ELEMENT server (server-setting)*>
+<!ELEMENT server-setting (#PCDATA)>
+<!ATTLIST server-setting name #REQUIRED>
+]>
+<fido>
+  <!--  The configure section tells which config classes to run. -->
+  <configure>
+    <configure-entry order="1"> edu.ucar.rap.fido.server.config.LogConfig      </configure-entry>
+    <configure-entry order="2"> edu.ucar.rap.fido.server.config.DatabaseConfig </configure-entry>
+    <configure-entry order="3"> edu.ucar.rap.fido.server.config.DataTypeConfig </configure-entry>
+    <configure-entry order="4"> edu.ucar.rap.fido.server.config.ServerConfig   </configure-entry>
+    <configure-entry order="4"> edu.ucar.rap.fido.server.config.HostMapConfig  </configure-entry>
+    <configure-entry order="5"> edu.ucar.rap.fido.server.config.FileLocationConfig </configure-entry>
+  </configure>
+
+  <!--
+        The log level and the log destinations.
+
+        log-level can be set to ERROR, WARNING, INFO, DEBUG or VERBOSE.
+        log-to values can be FILE, SCREEN and DB.
+  -->
+  <log>
+    <log-level> INFO </log-level>
+    <log-to> SCREEN </log-to>
+  </log>
+
+  <!--
+        This section configures the server settings.
+
+        Server settings (and defaults) include:
+          pollmeister-sleep-time-db    (10) 
+              The amount of time in seconds for the pollmeister to sleep 
+              between database polls.
+          pollmeister-sleep-time-file  (60) 
+              The amount of time in seconds for the pollmeister to sleep 
+              between file polls.
+
+  -->
+  <server>
+    <server-setting name="pollmeister-sleep-time-db"> 10 </server-setting>
+    <server-setting name="pollmeister-sleep-time-file"> 60 </server-setting>
+  </server>
+
+  <!--
+        The datatype lists all available data sources.  Each datatype-entry has a required
+        attribute "source", which can be either "FILE" or "DB".
+  -->
+  <datatype>
+    <datatype-entry source="DB">   Surface        </datatype-entry>
+    <datatype-entry source="DB">   RangeSurface   </datatype-entry>
+    <datatype-entry source="DB">   PseudoSurface  </datatype-entry>
+    <datatype-entry source="DB">   Profiler       </datatype-entry>
+    <datatype-entry source="DB">   PseudoProfiler </datatype-entry>
+    <datatype-entry source="DB">   Sounding       </datatype-entry>
+    <datatype-entry source="DB">   Lightning      </datatype-entry>
+    <datatype-entry source="FILE"> Satellite      </datatype-entry>
+    <datatype-entry source="FILE"> RongMM5        </datatype-entry>
+  </datatype>
+
+  <!--
+        This section sets the directories for the file data types.
+  -->
+  <file-location>
+    <file-location-entry datatype="Satellite" type="IR">  /raid/sat/goesir   </file-location-entry>
+    <file-location-entry datatype="Satellite" type="VIS"> /raid/sat/goesvis  </file-location-entry>
+    <file-location-entry datatype="Satellite" type="WV">  /raid/sat/goeswv   </file-location-entry>
+    <file-location-entry datatype="RongMM5">              /raid/mm5/         </file-location-entry>
+  </file-location>
+
+  <!--
+        The hostmap sets which host will handle a command for a datatype.
+        The default is the local host, but this can be overridden for data
+        sets which reside on a different host.
+  -->
+  <hostmap>
+    <hostmap-entry>
+      <hostmap-command> edu.ucar.rap.fido.server.command.GetDataCommandHandler </hostmap-command>
+      <hostmap-datatype> Satellite </hostmap-datatype>
+      <hostmap-host> atec-server.rap.ucar.edu </hostmap-host>
+    </hostmap-entry>
+    <hostmap-entry>
+      <hostmap-command> edu.ucar.rap.fido.server.command.DirListCommandHandler </hostmap-command>
+      <hostmap-datatype> Satellite </hostmap-datatype>
+      <hostmap-host> atec-server.rap.ucar.edu </hostmap-host>
+    </hostmap-entry>
+    <hostmap-entry>
+      <hostmap-command> edu.ucar.rap.fido.server.command.GetLatestFilenameCommandHandler </hostmap-command>
+      <hostmap-datatype> Satellite </hostmap-datatype>
+      <hostmap-host> atec-server.rap.ucar.edu </hostmap-host>
+    </hostmap-entry>
+    <hostmap-entry>
+      <hostmap-command> edu.ucar.rap.fido.server.command.GetFileCommandHandler </hostmap-command>
+      <hostmap-datatype> Satellite </hostmap-datatype>
+      <hostmap-host> atec-server.rap.ucar.edu </hostmap-host>
+    </hostmap-entry>
+  </hostmap>
+
+  <!--
+        The database connection parameters for the wxdb real-time and archive databases.
+  -->
+  <database-connection>
+    <database-connection-entry>
+      <database-connection-name> real-time </database-connection-name>
+      <database-connection-user> remote </database-connection-user>
+      <database-connection-password> remote </database-connection-password>
+      <database-connection-host> atec-server.rap.ucar.edu </database-connection-host>
+      <database-connection-dbname> wxdb_global </database-connection-dbname>
+    </database-connection-entry>
+    <database-connection-entry archive="true">
+      <database-connection-name> archive </database-connection-name>
+      <database-connection-user> remote </database-connection-user>
+      <database-connection-password> remote </database-connection-password>
+      <database-connection-host> atec-server.rap.ucar.edu </database-connection-host>
+      <database-connection-dbname> wxdb_global_archive </database-connection-dbname>
+    </database-connection-entry>
+  </database-connection>
+</fido>
+
+

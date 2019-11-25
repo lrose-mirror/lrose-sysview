@@ -1,0 +1,107 @@
+<?xml version="1.0"?>
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+<!-- ** Copyright UCAR (c) 1992 - 2012 -->
+<!-- ** University Corporation for Atmospheric Research(UCAR) -->
+<!-- ** National Center for Atmospheric Research(NCAR) -->
+<!-- ** Research Applications Laboratory(RAL) -->
+<!-- ** P.O.Box 3000, Boulder, Colorado, 80307-3000, USA -->
+<!-- ** 2012/9/6 11:57:3 -->
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+
+<project name="geometry" default="build" basedir="../../../../..">
+
+  <!-- Import shared RAP ant properties -->
+  <property file="src/edu/ucar/rap/ant/build.properties"
+              description="Load common build properties."/>
+
+    <!-- Set project paths -->
+  <property name="package.name" value="${ant.project.name}"
+            description="Name of the subpackage. Used for jar file name and such."/>
+  <property name="package.dir"  value="edu/ucar/rap/geometry"
+            description="Full package name as a directory path."/>
+  <property name="app.jar.file" value="${package.name}.jar" />
+
+  <!--Import common targets.-->
+  <import file="../ant/build.xml"/>
+
+  <filelist id="build.files" dir="${src.dir}" files="
+    ${package.dir}/build.xml" />
+
+  <!-- Define dependencies -->
+  <filelist id="build.src" dir="${src.dir}" files="
+    ${package.dir}
+    edu/ucar/rap/util/geo
+    "/>
+
+  <!-- Define extra dependencies -->
+  <filelist id="build.resources" dir="${src.dir}" files="
+  "/>
+
+  <path id="build.classpath" description="Classpath needed to compile.">
+    <pathelement location="${build.dir}"/>
+  </path>
+
+  <!-- Check out all required source and jars from CVS -->
+  <target name="cvs-checkout-all"
+          description="Checkout of CVS everything needed to directly support this build.">
+    <!-- all build source packages -->
+    <foreach target="cvs-checkout" param="cvs.module">
+      <path>
+        <filelist refid="build.src" />
+      </path>
+    </foreach>
+    <foreach target="cvs-checkout" param="cvs.module">
+      <path>
+        <filelist refid="build.files" />
+      </path>
+    </foreach>
+    <foreach target="cvs-checkout" param="cvs.module">
+      <path>
+        <filelist refid="build.resources" />
+      </path>
+    </foreach>
+  </target>
+
+  <target name="cvs-checkout" description="interface to ant libraries' version of checkout">
+    <ant antfile="${libraries.build.file}" target="cvs-checkout" inheritall="false"/>
+      <!--reference refid="cvs.module" -->
+  </target>
+
+  <!-- Compile the package, including any build.includes and excluding any build.excludes -->
+  <target name="build" depends="init" description="Call basic compile then package specific stuff.">
+    <ant antfile="${libraries.build.file}" target="compile" inheritall="false">
+      <reference refid="build.classpath"/>
+      <property name="build.include" value="
+        ${package.dir}/**/*.java" />
+    </ant>
+  </target>
+
+  <target name="jar" depends="build" description="Create java archive">
+    <!-- Remove a previous jar so there is no risk of it not getting updated.
+      The jar task doesn't update the jar sometimes  -->
+    <delete>
+      <fileset dir="${build.dir}">
+         <include name="*.jar"/>
+      </fileset>
+    </delete>
+
+    <!-- Make the app jar -->
+    <jar jarfile="${build.dir}/${app.jar.file}">
+       <fileset dir="${build.dir}">
+         <!-- Explicit list of all required packages.
+            this could be done automatically by including:
+            edu/ucar/rap/**/*.class
+            but would require a clean build to avoid jaring non-essentials
+          -->
+          <include name="${package.dir}/**/*.class" />
+       </fileset>
+     </jar>
+  </target>
+
+  <target name="set-nightlybuild-properties">
+    <property name="MailLogger.failure.to" value="java_dev@rap.ucar.edu"/>
+    <property name="MailLogger.failure.subject" value="Geometry Build FAILURE" />
+  </target>
+
+  <target name="nightlybuild" depends="set-nightlybuild-properties,cvs-checkout-all,build" description="Nightly build process"/>
+</project>

@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+<!-- ** Copyright UCAR (c) 1992 - 2012 -->
+<!-- ** University Corporation for Atmospheric Research(UCAR) -->
+<!-- ** National Center for Atmospheric Research(NCAR) -->
+<!-- ** Research Applications Laboratory(RAL) -->
+<!-- ** P.O.Box 3000, Boulder, Colorado, 80307-3000, USA -->
+<!-- ** 2012/9/13 16:4:25 -->
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+
+<!--
+  Ant build file for the edu.ucar.rap.msg package.
+-->
+<project name="msg" default="dist" basedir="../../../../../">
+
+  <!-- Import shared RAP ant properties -->
+  <property file="src/edu/ucar/rap/ant/build.properties"
+              description="Load common build properties."/>
+
+    <!-- Set project paths -->
+  <property name="package.name" value="${ant.project.name}"
+            description="Name of the subpackage. Used for jar file name and such."/>
+  <property name="package.dir"  value="edu/ucar/rap/msg"
+            description="Full package name as a directory path"/>
+
+  <!--Import common targets.-->
+  <import file="../ant/build_includes.xml"/>
+
+  <!--
+       JAR files that will be used in compilation, are signed/distributed with the application,
+       and are necessary during runtime
+  -->
+  <filelist id="dist.jar" dir="${basedir}" files="
+  ${activation.jar}
+  ${jdom.jar}
+  ${mail.jar}
+  ${servlet.jar}
+  "/>
+
+  <!--
+       Classpath for building the application
+  -->
+  <path id="build.classpath" description="Classpath needed to compile.">
+    <pathelement location="${build.dir}"/>
+    <!--Add other classpath elements below.-->
+    <filelist refid="dist.jar"/>
+  </path>
+
+  <!--
+       **********************************************************************************
+           Targets
+       **********************************************************************************
+  -->
+
+  <!--
+       Checks out all required resources for builds and distribution.
+       All references should be defined in the properties section above.
+  -->
+  <target name="cvs-checkout-all"
+          description="Checkout of CVS everything needed to directly support this build."
+          depends="util-checkout-all">
+    <!-- all build source packages -->
+    <foreach target="cvs-checkout" param="cvs.module">
+      <path>
+        <pathelement location="${src.dir}/${package.dir}" />
+      </path>
+    </foreach>
+    <!-- all ext_lib jars -->
+    <foreach target="cvs-checkout" param="cvs.module">
+      <path>
+        <filelist refid="dist.jar" />
+      </path>
+    </foreach>
+  </target>
+  <target name="cvs-checkout" description="interface to ant libraries' version of checkout">
+    <ant antfile="${libraries.build.file}" target="cvs-checkout" inheritall="false"/>
+      <!--reference refid="cvs.module" -->
+  </target>
+
+  <!-- Compile the package, including any build.includes and excluding any build.excludes -->
+  <target name="compile" depends="init"
+          description="Calls basic compile">
+    <ant antfile="${libraries.build.file}" target="compile" inheritall="false">
+      <reference refid="build.classpath"/>
+      <property name="build.include" value="
+        edu/ucar/rap/msg/**/*.java
+      " />
+    </ant>
+    <rmic base="${build.dir}" classname="edu.ucar.rap.msg.MsgHandlerRMI"/>
+    <rmic base="${build.dir}" classname="edu.ucar.rap.msg.MonitorableRMIService"/>
+  </target>
+
+  <!-- jars up the classes in this package -->
+  <target name="jar" depends="compile" description="Jar up classes for this package only.">
+    <ant antfile="${libraries.build.file}" target="jar" inheritall="false">
+      <property name="jar.file" value="${dist.dir}/lib/${package.name}.jar" />
+      <property name="jar.basedir" value="${build.dir}" />
+      <property name="jar.includes" value="${package.dir}/**" />
+    </ant>
+  </target>
+
+  <!-- copies any external libs to the distribution directory -->
+  <target name="dist" depends="util-jar,xml-jar,jar" description="Copy external libs to distribution directory.">
+    <foreach param="file" target="copy" >
+      <path>
+        <filelist refid="dist.jar"/>
+      </path>
+      <param name="dir" value="${dist.dir}/lib"/>
+    </foreach>
+  </target>
+
+</project>

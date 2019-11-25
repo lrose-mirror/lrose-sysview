@@ -1,0 +1,20 @@
+Instructions for running the sysview application:
+
+
+1) Unpack the tarball:
+   (which you've already done or you wouldn't be reading this)
+
+      tar xvf sysview.tar
+
+   You can copy the contents of this directory somewhere else,
+   as long as all of the files end up in the same directory.
+
+2) Start sysview:
+
+      java -jar sysview.jar
+
+      where "sysview.jar" may be prepended by a relative or absolute path,
+   if the command is not given from the directory in which the files reside.
+   Any arguments at the end of the command are passed to sysview. For help, try:
+      
+      java -jar sysview.jar -help

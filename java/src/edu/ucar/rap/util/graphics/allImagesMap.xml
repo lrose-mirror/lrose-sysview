@@ -1,0 +1,155 @@
+
+<!DOCTYPE preferences SYSTEM 'http://java.sun.com/dtd/preferences.dtd'>
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+<!-- ** Copyright UCAR (c) 1992 - 2012 -->
+<!-- ** University Corporation for Atmospheric Research(UCAR) -->
+<!-- ** National Center for Atmospheric Research(NCAR) -->
+<!-- ** Research Applications Laboratory(RAL) -->
+<!-- ** P.O.Box 3000, Boulder, Colorado, 80307-3000, USA -->
+<!-- ** 2012/9/24 15:2:11 -->
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+
+<preferences EXTERNAL_XML_VERSION="1.0">
+<root type="system">
+    <map/>
+    <node name="edu">
+      <map/>
+      <node name="ucar">
+        <map/>
+        <node name="rap">
+          <map/>
+          <node name="util">
+            <map/>
+            <node name="graphics">
+              <map>
+            
+                <entry key = "i1mixed" value="/edu/ucar/rap/util/graphics/images/icing/i1mixed.gif" />
+                <entry key = "i3rime" value="/edu/ucar/rap/util/graphics/images/icing/i3rime.gif" />
+                <entry key = "i4rime" value="/edu/ucar/rap/util/graphics/images/icing/i4rime.gif" />
+                <entry key = "i5clear" value="/edu/ucar/rap/util/graphics/images/icing/i5clear.gif" />
+                <entry key = "ilgt" value="/edu/ucar/rap/util/graphics/images/icing/ilgt.gif" />
+                <entry key = "imixed" value="/edu/ucar/rap/util/graphics/images/icing/imixed.gif" />
+                <entry key = "irime" value="/edu/ucar/rap/util/graphics/images/icing/irime.gif" />
+                <entry key = "i5rime" value="/edu/ucar/rap/util/graphics/images/icing/i5rime.gif" />
+                <entry key = "inull" value="/edu/ucar/rap/util/graphics/images/icing/inull.gif" />
+                <entry key = "itrc" value="/edu/ucar/rap/util/graphics/images/icing/itrc.gif" />
+                <entry key = "itrclgt" value="/edu/ucar/rap/util/graphics/images/icing/itrclgt.gif" />
+                <entry key = "ilgt" value="/edu/ucar/rap/util/graphics/images/icing/ilgt.gif" />
+                <entry key = "imdt" value="/edu/ucar/rap/util/graphics/images/icing/imdt.gif" />
+                <entry key = "ilgtmdt" value="/edu/ucar/rap/util/graphics/images/icing/ilgtmdt.gif" />
+                <entry key = "imdtsvr" value="/edu/ucar/rap/util/graphics/images/icing/imdtsvr.gif" />
+                <entry key = "isvr" value="/edu/ucar/rap/util/graphics/images/icing/isvr.gif" />
+          
+                <entry key = "sclr" value="/edu/ucar/rap/util/graphics/images/skycond/sclr.gif" />
+                <entry key = "ssct" value="/edu/ucar/rap/util/graphics/images/skycond/ssct.gif" />
+                <entry key = "ssctbkn" value="/edu/ucar/rap/util/graphics/images/skycond/ssctbkn.gif" />
+                <entry key = "sbkn" value="/edu/ucar/rap/util/graphics/images/skycond/sbkn.gif" />
+                <entry key = "sobscr" value="/edu/ucar/rap/util/graphics/images/skycond/sobscr.gif" />
+                <entry key = "sovc" value="/edu/ucar/rap/util/graphics/images/skycond/sovc.gif" />
+          
+                <entry key = "t7cont" value="/edu/ucar/rap/util/graphics/images/turbulence/t7cont.gif" />
+                <entry key = "t7inter" value="/edu/ucar/rap/util/graphics/images/turbulence/t7inter.gif" />
+                <entry key = "t7isol" value="/edu/ucar/rap/util/graphics/images/turbulence/t7isol.gif" />
+                <entry key = "tnull" value="/edu/ucar/rap/util/graphics/images/turbulence/tnull.gif" />
+                <entry key = "tsmthlgt" value="/edu/ucar/rap/util/graphics/images/turbulence/tsmthlgt.gif" />
+                <entry key = "tlgt" value="/edu/ucar/rap/util/graphics/images/turbulence/tlgt.gif" />
+                <entry key = "tlgtmdt" value="/edu/ucar/rap/util/graphics/images/turbulence/tlgtmdt.gif" />
+                <entry key = "tmdt" value="/edu/ucar/rap/util/graphics/images/turbulence/tmdt.gif" />
+                <entry key = "tmdtsvr" value="/edu/ucar/rap/util/graphics/images/turbulence/tmdtsvr.gif" />
+                <entry key = "tsvr" value="/edu/ucar/rap/util/graphics/images/turbulence/tsvr.gif" />
+                <entry key = "textrm" value="/edu/ucar/rap/util/graphics/images/turbulence/textrm.gif" />
+             
+                  <entry key="tri1" value="/edu/ucar/rap/util/graphics/images/turbulence/triangles/tri1.bmp" />
+                  <entry key="tri2" value="/edu/ucar/rap/util/graphics/images/turbulence/triangles/tri2.bmp" />
+                  <entry key="tri3" value="/edu/ucar/rap/util/graphics/images/turbulence/triangles/tri3.bmp" />
+                  <entry key="tri4" value="/edu/ucar/rap/util/graphics/images/turbulence/triangles/tri4.bmp" />
+            
+                <entry key = "aw49" value="/edu/ucar/rap/util/graphics/images/weather/aw49.gif" />
+                <entry key = "FU" value="/edu/ucar/rap/util/graphics/images/weather/w04.gif" />
+                <entry key = "HZ" value="/edu/ucar/rap/util/graphics/images/weather/w05.gif" />
+                <entry key = "w06" value="/edu/ucar/rap/util/graphics/images/weather/w06.gif" />
+                <entry key = "DU" value="/edu/ucar/rap/util/graphics/images/weather/w07.gif" />
+                <entry key = "PO" value="/edu/ucar/rap/util/graphics/images/weather/w08.gif" />
+                <entry key = "BR" value="/edu/ucar/rap/util/graphics/images/weather/w10.gif" />
+                <entry key = "w101" value="/edu/ucar/rap/util/graphics/images/weather/w101.gif" />
+                <entry key = "MIFG" value="/edu/ucar/rap/util/graphics/images/weather/w12.gif" />
+                <entry key = "VIRGA" value="/edu/ucar/rap/util/graphics/images/weather/w14.gif" />
+                <entry key = "VCSH" value="/edu/ucar/rap/util/graphics/images/weather/w16.gif" />
+                <entry key = "TS" value="/edu/ucar/rap/util/graphics/images/weather/w17.gif" />
+                <entry key = "SQ" value="/edu/ucar/rap/util/graphics/images/weather/w18.gif" />
+                <entry key = "FC" value="/edu/ucar/rap/util/graphics/images/weather/w19.gif" />
+                <entry key = "SS" value="/edu/ucar/rap/util/graphics/images/weather/w31.gif" />
+                <entry key = "DRSN" value="/edu/ucar/rap/util/graphics/images/weather/w36.gif" />
+                <entry key = "BLSN" value="/edu/ucar/rap/util/graphics/images/weather/w38.gif" />
+                <entry key = "VCFG" value="/edu/ucar/rap/util/graphics/images/weather/w40.gif" />
+                <entry key = "w40_or" value="/edu/ucar/rap/util/graphics/images/weather/w40_or.gif" />
+                <entry key = "BCFG" value="/edu/ucar/rap/util/graphics/images/weather/w41.gif" />
+                <entry key = "FG" value="/edu/ucar/rap/util/graphics/images/weather/w45.gif" />
+                <entry key = "FZFG" value="/edu/ucar/rap/util/graphics/images/weather/w49.gif" />
+                <entry key = "w50" value="/edu/ucar/rap/util/graphics/images/weather/w50.gif" />
+                <entry key = "-DZ" value="/edu/ucar/rap/util/graphics/images/weather/w51.gif" />
+                <entry key = "DZ" value="/edu/ucar/rap/util/graphics/images/weather/w53.gif" />
+                <entry key = "+DZ" value="/edu/ucar/rap/util/graphics/images/weather/w55.gif" />
+                <entry key = "-FZDZ" value="/edu/ucar/rap/util/graphics/images/weather/w56.gif" />
+                <entry key = "FZDZ" value="/edu/ucar/rap/util/graphics/images/weather/w57.gif" />
+                <entry key = "-RA" value="/edu/ucar/rap/util/graphics/images/weather/w61.gif" />
+                <entry key = "RA" value="/edu/ucar/rap/util/graphics/images/weather/w63.gif" />
+                <entry key = "+RA" value="/edu/ucar/rap/util/graphics/images/weather/w65.gif" />
+                <entry key = "-FZRA" value="/edu/ucar/rap/util/graphics/images/weather/w66.gif" />
+                <entry key = "FZRA" value="/edu/ucar/rap/util/graphics/images/weather/w67.gif" />
+                <entry key = "-SN" value="/edu/ucar/rap/util/graphics/images/weather/w71.gif" />
+                <entry key = "SN" value="/edu/ucar/rap/util/graphics/images/weather/w73.gif" />
+                <entry key = "+SN" value="/edu/ucar/rap/util/graphics/images/weather/w75.gif" />
+                <entry key = "UP" value="/edu/ucar/rap/util/graphics/images/weather/w76.gif" />
+                <entry key = "SG" value="/edu/ucar/rap/util/graphics/images/weather/w77.gif" />
+                <entry key = "IC" value="/edu/ucar/rap/util/graphics/images/weather/w78.gif" />
+                <entry key = "PE" value="/edu/ucar/rap/util/graphics/images/weather/w79.gif" />
+                <entry key = "-SHRA" value="/edu/ucar/rap/util/graphics/images/weather/w80.gif" />
+                <entry key = "SHRA" value="/edu/ucar/rap/util/graphics/images/weather/w81.gif" />
+                <entry key = "-SHSN" value="/edu/ucar/rap/util/graphics/images/weather/w85.gif" />
+                <entry key = "+SHSN" value="/edu/ucar/rap/util/graphics/images/weather/w86.gif" />
+                <entry key = "w87" value="/edu/ucar/rap/util/graphics/images/weather/w87.gif" />
+                <entry key = "w88" value="/edu/ucar/rap/util/graphics/images/weather/w88.gif" />
+                <entry key = "w89" value="/edu/ucar/rap/util/graphics/images/weather/w89.gif" />
+                <entry key = "-TSRA" value="/edu/ucar/rap/util/graphics/images/weather/w95.gif" />
+                <entry key = "+TSRA" value="/edu/ucar/rap/util/graphics/images/weather/w97.gif" />
+                <entry key = "wr49" value="/edu/ucar/rap/util/graphics/images/weather/wr49.gif" />
+        
+                <entry key = "wxw04" value="/edu/ucar/rap/util/graphics/images/wxcond/w04.gif" />
+                <entry key = "wxw05" value="/edu/ucar/rap/util/graphics/images/wxcond/w05.gif" />
+                <entry key = "wxw08" value="/edu/ucar/rap/util/graphics/images/wxcond/w08.gif" />
+                <entry key = "wxw14" value="/edu/ucar/rap/util/graphics/images/wxcond/w14.gif" />
+                <entry key = "wxw17" value="/edu/ucar/rap/util/graphics/images/wxcond/w17.gif" />
+                <entry key = "wxw19" value="/edu/ucar/rap/util/graphics/images/wxcond/w19.gif" />
+                <entry key = "wxw40" value="/edu/ucar/rap/util/graphics/images/wxcond/w40.gif" />
+                <entry key = "wxw41" value="/edu/ucar/rap/util/graphics/images/wxcond/w41.gif" />
+                <entry key = "wxw45" value="/edu/ucar/rap/util/graphics/images/wxcond/w45.gif" />
+                <entry key = "wxw51" value="/edu/ucar/rap/util/graphics/images/wxcond/w51.gif" />
+                <entry key = "wxw53" value="/edu/ucar/rap/util/graphics/images/wxcond/w53.gif" />
+                <entry key = "wxw55" value="/edu/ucar/rap/util/graphics/images/wxcond/w55.gif" />
+                <entry key = "wxw56" value="/edu/ucar/rap/util/graphics/images/wxcond/w56.gif" />
+                <entry key = "wxw57" value="/edu/ucar/rap/util/graphics/images/wxcond/w57.gif" />
+                <entry key = "wxw61" value="/edu/ucar/rap/util/graphics/images/wxcond/w61.gif" />
+                <entry key = "wxw63" value="/edu/ucar/rap/util/graphics/images/wxcond/w63.gif" />
+                <entry key = "wxw65" value="/edu/ucar/rap/util/graphics/images/wxcond/w65.gif" />
+                <entry key = "wxw66" value="/edu/ucar/rap/util/graphics/images/wxcond/w66.gif" />
+                <entry key = "wxw67" value="/edu/ucar/rap/util/graphics/images/wxcond/w67.gif" />
+                <entry key = "wxw71" value="/edu/ucar/rap/util/graphics/images/wxcond/w71.gif" />
+                <entry key = "wxw73" value="/edu/ucar/rap/util/graphics/images/wxcond/w73.gif" />
+                <entry key = "wxw75" value="/edu/ucar/rap/util/graphics/images/wxcond/w75.gif" />
+                <entry key = "wxw80" value="/edu/ucar/rap/util/graphics/images/wxcond/w80.gif" />
+                <entry key = "wxw81" value="/edu/ucar/rap/util/graphics/images/wxcond/w81.gif" />
+                <entry key = "wxw85" value="/edu/ucar/rap/util/graphics/images/wxcond/w85.gif" />
+                <entry key = "wxw86" value="/edu/ucar/rap/util/graphics/images/wxcond/w86.gif" />
+                <entry key = "wxw87" value="/edu/ucar/rap/util/graphics/images/wxcond/w87.gif" />
+                <entry key = "wxw88" value="/edu/ucar/rap/util/graphics/images/wxcond/w88.gif" />
+              </map>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </root>
+</preferences>
+
+

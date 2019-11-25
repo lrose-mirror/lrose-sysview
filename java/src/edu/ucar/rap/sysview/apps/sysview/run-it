@@ -1,0 +1,1 @@
+java -jar ~/rap/java/dist/lib/sysview.jar -diagram ~/rap/java/src/edu/ucar/rap/sysview/params/SysView.diagram.taiwan.xml -params ~/rap/java/src/edu/ucar/rap/sysview/params/SysView.params.test

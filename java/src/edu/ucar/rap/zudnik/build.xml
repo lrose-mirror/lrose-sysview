@@ -1,0 +1,80 @@
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+<!-- ** Copyright UCAR (c) 1992 - 2012 -->
+<!-- ** University Corporation for Atmospheric Research(UCAR) -->
+<!-- ** National Center for Atmospheric Research(NCAR) -->
+<!-- ** Research Applications Laboratory(RAL) -->
+<!-- ** P.O.Box 3000, Boulder, Colorado, 80307-3000, USA -->
+<!-- ** 2012/9/24 15:30:18 -->
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+
+<project name="zudnik" default="compile" basedir="../../../../..">
+
+  <property file="src/edu/ucar/rap/ant/build.properties"
+            description="Load common build properties."/>
+
+  <!--Import -->
+  <import file="../ant/build_includes.xml"/>
+
+  <property name="package.name" value="${ant.project.name}"
+            description="Name of the subpackage. Used for jar file name and such."/>
+  <property name="package.dir"  value="edu/ucar/rap/${package.name}"
+            description="Full package name as a directory path."/>
+
+  <filelist id="ext.jar" dir="${basedir}" files="
+    ${jdom.jar}
+    ${mysql-5.1.6.jar}
+    ${xerces.jar}"
+  />
+
+  <path id="build.classpath" description="Classpath needed to compile.">
+    <pathelement location="${build.dir}" />
+    <filelist refid="ext.jar" />
+  </path>
+
+  <target name="compile" depends="init,util,fido,msg,xml"
+          description="Call basic compile then package specific stuff.">
+    <ant antfile="${libraries.build.file}" target="compile" inheritall="false">
+      <reference refid="build.classpath"/>
+      <reference refid="ext.jar"/>
+      <property name="build.include" value="${package.dir}/**/*.java" />
+    </ant>
+  </target>
+
+  <target name="jar" depends="compile" description="Jar up classes for this package only.">
+    <ant antfile="${libraries.build.file}" target="jar" inheritall="false">
+      <property name="jar.file" value="${dist.dir}/lib/${package.name}.jar" />
+      <property name="jar.basedir" value="${build.dir}" />
+      <property name="jar.includes" value="${package.dir}/**" />
+    </ant>
+  </target>
+  <target name="cvs-checkout-all" depends="util-checkout-all,fido-checkout-all,msg-checkout-all,
+    xml-checkout-all" description="Checkout everything">
+    <foreach target="cvs-checkout" param="cvs.module">
+      <path>
+        <filelist refid="ext.jar"/>
+        <filelist dir="${src.dir}" files="${package.dir}"/>
+      </path>
+    </foreach>
+  </target>
+
+  <target name="cvs-checkout" description="interface to ant libraries' version of checkout">
+    <ant antfile="${libraries.build.file}" target="cvs-checkout" inheritall="true">
+      <reference refid="cvs.module"/>
+    </ant>
+  </target>
+
+  <target name="dist" depends="jar" >
+    <foreach param="file" target="copy" >
+      <path>
+        <filelist refid="ext.jar"/>
+      </path>
+      <param name="dir" value="${dist.dir}/lib"/>
+    </foreach>
+    <ant antfile="${libraries.build.file}" target="sign_3rd_party" inheritall="false"/>
+    <ant antfile="${util.build.file}" target="dist" inheritall="false" />
+    <ant antfile="${fido.build.file}" target="dist" inheritall="false" />
+    <ant antfile="${msg.build.file}" target="dist" inheritall="false" />
+    <ant antfile="${xml.build.file}" target="dist" inheritall="false" />
+  </target>
+
+</project>

@@ -1,0 +1,229 @@
+# *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* 
+# ** Copyright UCAR (c) 1992 - 2012 
+# ** University Corporation for Atmospheric Research(UCAR) 
+# ** National Center for Atmospheric Research(NCAR) 
+# ** Research Applications Laboratory(RAL) 
+# ** P.O.Box 3000, Boulder, Colorado, 80307-3000, USA 
+# ** 2012/9/24 14:15:38 
+# *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* 
+#
+# SysView diagram file
+#
+# This file describes the objects appearing in the SysView or SysViewEdit diagram area.
+# Currently there are two types of objects: dataset objects and process objects.
+# Each object is specified on a separate line in the file.
+#
+# The process instance (the title for the window) is specified
+# as follows.  Note that if a process instance is specified more than once,
+# the last one in the file is used.  Note also that the
+# instance name can contain spaces.
+#   SYSVIEW_INSTANCE <instance>
+#
+# Process objects are specified as follows:
+#   PROCESS <on top flag>, <process name>,<process instance>,<host>,<location x>,<location y>,<priority>
+#
+# Dataset objects are specified as follows:
+#   DATASET <on top flag>, <data type>,<data dir>,<data mapper host>,<location x>,<location y>,<priority>
+#
+# Annotations are specified as follows:
+#   ANNOTATION <on top flag>, <location x>,<location y>,<color string>,<font string>,<annotation text>
+#
+# Flow lines are specified as follows:
+#   FLOW_LINE <on top flag>, <arrow direction>, <vertex1 x> <vertex1 y>,<vertex2 x> <vertex2 y>,...
+#
+# Polyline annotations are specified as follows:
+#   POLYLINE <on top flag>, <vertex1 x> <vertex1 y>,<vertex2 x> <vertex2 y>,...
+#
+# Text Boxes are specified as follows:
+#   TEXT_BOX <on top flag>, <location x>,<location y>,<width>,<height>,<color string>,<font string>,<text line>,<'<NL>'>,...
+#
+# Sub-diagrams are specified as follows:
+#   DIAGRAM_BEGIN <location x>,<location y>,<window width>,<window height>,<okay gif>,<impaired gif>,<down gif>,<priority>,<label>
+#       <objects within the subdiagram>
+#   DIAGRAM_END
+#
+SYSVIEW_INSTANCE AOAWS
+#
+ANNOTATION true,342,154,0x000000,Dialog-plain-18,"CWB",""
+DIAGRAM_BEGIN 528,62,896,531,diagram_okay.gif,diagram_impaired.gif,diagram_down.gif,PRIORITY_HIGH,STATUS_OKAY,"tamc-ingest",,""
+PROCESS true,SerialIngest,aftn,tamc-ingest,300,125,PRIORITY_HIGH,STATUS_OKAY,,""
+PROCESS true,SerialIngest,caf,tamc-ingest,300,225,PRIORITY_HIGH,STATUS_OKAY,,""
+DATASET true,raw,raw/aftn,tamc-ingest,3600,7200,473,125,PRIORITY_MEDIUM,STATUS_OKAY,../../../../htdocs/projects/aoaws_sysview/ingest.aftn.html,""
+DATASET true,raw,raw/caf,tamc-ingest,3600,7200,476,225,PRIORITY_MEDIUM,STATUS_OKAY,../../../../htdocs/projects/aoaws_sysview/ingest.caf.html,""
+ANNOTATION true,127,118,0x000000,Dialog-plain-12,"AFTN",""
+ANNOTATION true,127,138,0x000000,Dialog-plain-12,"serial line",""
+ANNOTATION true,125,230,0x000000,Dialog-plain-12,"serial line",""
+ANNOTATION true,126,216,0x000000,Dialog-plain-12,"CAF",""
+ANNOTATION true,674,221,0x000000,Dialog-plain-12,"DsFileDist",""
+ANNOTATION true,672,123,0x000000,Dialog-plain-12,"DsFileDist",""
+PROCESS true,DsServerMgr,primary,tamc-ingest,149,325,PRIORITY_HIGH,STATUS_OKAY,,""
+PROCESS true,DsFileDist,primary,tamc-ingest,400,325,PRIORITY_HIGH,STATUS_OKAY,,""
+PROCESS true,DataMapper,primary,tamc-ingest,278,325,PRIORITY_HIGH,STATUS_OKAY,,""
+PROCESS true,Janitor,primary,tamc-ingest,521,325,PRIORITY_HIGH,STATUS_OKAY,,""
+PROCESS true,Scout,primary,tamc-ingest,650,325,PRIORITY_HIGH,STATUS_OKAY,,""
+FLOW_LINE true,1, 155 126, 246 126,""
+FLOW_LINE true,1, 157 226, 249 226,""
+TEXT_BOX false,624,175,118,50,0x60b0b0,Dialog-plain-12 ,tamc-data2,""""""""""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+TEXT_BOX false,753,175,118,50,0x60b0b0,Dialog-plain-12 ,tamc-data1,""""""""""""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+FLOW_LINE true,1, 351 125, 422 125,""
+FLOW_LINE true,1, 352 225, 425 225,""
+FLOW_LINE true,1, 525 124, 618 124, 618 150,""
+FLOW_LINE true,1, 525 112, 750 112, 750 149,""
+FLOW_LINE true,1, 528 225, 618 225, 618 201,""
+FLOW_LINE true,1, 527 235, 750 235, 750 200,""
+DIAGRAM_END
+ANNOTATION true,132,454,0x000000,Dialog-plain-12,"raw MM5",""
+ANNOTATION true,508,346,0x000000,Dialog-plain-12,"MDV MM5",""
+ANNOTATION true,322,-9,0x000000,Dialog-plain-12,"raw ltg",""
+ANNOTATION true,689,211,0x000000,Dialog-plain-12,"raw GMS5",""
+TEXT_BOX true,79,73,104,100,0x4090a0,Dialog-plain-18,Tai<NL>Power,"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""''''''''''''''''''''''''''''''''''''''"
+TEXT_BOX true,95,504,100,50,0x60b0b0,Dialog-plain-14 ,VPP5000,""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""'''''''''''''''''''''''''''''''''''''"
+TEXT_BOX true,325,49,76,40,0x4090a0,Dialog-plain-12 ,AFTN <NL>CAF,"""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+ANNOTATION true,414,42,0x000000,Dialog-plain-14,"serial",""
+ANNOTATION true,405,418,0x000000,Dialog-plain-14,"raw ltg",""
+ANNOTATION true,889,216,0x000000,Dialog-plain-14,"raw MM5",""
+ANNOTATION true,51,447,0x000000,Dialog-plain-14,"acars",""
+ANNOTATION true,186,254,0x000000,Dialog-plain-14,"raw radar",""
+ANNOTATION false,556,228,0x000000,Dialog-plain-12,"MDV radar",""
+ANNOTATION false,582,383,0x000000,Dialog-plain-12,"TAF,AIREP",""
+ANNOTATION true,560,631,0x000000,Dialog-bold-18,"CKS AIRPORT",""
+TEXT_BOX false,308,733,150,235,0x4090a0,Dialog-plain-12 , ,"""""""""""""'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+ANNOTATION true,306,631,0x000000,Dialog-bold-18,"KH AIRPORT",""
+TEXT_BOX false,1019,743,130,150,0x4090a0,Dialog-plain-12 , ,""""""""""""""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+ANNOTATION true,991,635,0x000000,Dialog-bold-18,"TACC",""
+ANNOTATION true,824,630,0x000000,Dialog-bold-18,"SS AIRPORT",""
+TEXT_BOX false,825,730,175,235,0x4090a0,Dialog-plain-12 , ,""""""""""""""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''"
+DIAGRAM_BEGIN 94,367,786,805,diagram_okay.gif,diagram_impaired.gif,diagram_down.gif,PRIORITY_HIGH,STATUS_OKAY,"cwb-vppserver",,""
+DATASET true,raw,raw/mm5/domain1,cwb-caasv2:cwb-vppserver,28800,50400,399,225,PRIORITY_HIGH,STATUS_OKAY,../../../../htdocs/projects/aoaws_sysview/vppserver.raw_mm5.html,""
+DATASET true,raw,raw/mm5/domain2,cwb-caasv2:cwb-vppserver,28800,50400,400,324,PRIORITY_HIGH,STATUS_OKAY,../../../../htdocs/projects/aoaws_sysview/vppserver.raw_mm5.html,""
+DATASET true,raw,raw/mm5/domain3,cwb-caasv2:cwb-vppserver,28800,50400,399,426,PRIORITY_HIGH,STATUS_OKAY,../../../../htdocs/projects/aoaws_sysview/vppserver.raw_mm5.html,""
+TEXT_BOX true,100,225,104,50,0x60b0b0,Dialog-plain-12 ,VPP5000,"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+TEXT_BOX true,599,225,120,50,0x60b0b0,Dialog-plain-12 ,cwb-caasv2,""""""""""""""""""""""""""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+ANNOTATION true,495,212,0x000000,Dialog-plain-14,"DsFileDist",""
+ANNOTATION true,502,413,0x000000,Dialog-plain-14,"DsFileDist",""
+ANNOTATION true,499,316,0x000000,Dialog-plain-14,"DsFileDist",""
+PROCESS true,DsServerMgr,primary,cwb-caasv2:cwb-vppserver,128,626,PRIORITY_HIGH,STATUS_OKAY,,""
+PROCESS true,DataMapper,primary,cwb-caasv2:cwb-vppserver,249,625,PRIORITY_HIGH,STATUS_OKAY,,""
+PROCESS true,DsFileDist,primary,cwb-caasv2:cwb-vppserver,377,626,PRIORITY_HIGH,STATUS_OKAY,,""
+PROCESS true,Janitor,primary,cwb-caasv2:cwb-vppserver,500,626,PRIORITY_HIGH,STATUS_OKAY,,""
+PROCESS true,Scout,primary,cwb-caasv2:cwb-vppserver,623,626,PRIORITY_HIGH,STATUS_OKAY,,""
+FLOW_LINE true,1, 451 326, 577 326, 577 252,""
+FLOW_LINE true,1, 451 425, 600 425, 600 253,""
+ANNOTATION true,112,410,0x000000,Dialog-plain-14,"rcp",""
+ANNOTATION true,140,310,0x000000,Dialog-plain-14,"rcp",""
+ANNOTATION false,173,213,0x000000,Dialog-plain-14,"rcp",""
+DATASET true,raw,raw/acars_wmo,cwb-caasv2:cwb-vppserver,21600,43200,400,125,PRIORITY_MEDIUM,STATUS_OKAY,../../../../htdocs/projects/aoaws_sysview/vppserver.acars_wmo.html,""
+FLOW_LINE true,1, 575 200, 575 128, 450 128,""
+FLOW_LINE true,1, 350 126, 92 126, 92 199,""
+FLOW_LINE true,1, 154 225, 348 225,""
+FLOW_LINE true,1, 121 251, 121 324, 349 324,""
+FLOW_LINE true,1, 93 250, 93 423, 348 423,""
+ANNOTATION false,497,110,0x000000,Dialog-plain-14,"DsFileDist",""
+ANNOTATION false,116,108,0x000000,Dialog-plain-14,"rcp",""
+DATASET false,raw,raw/mm5/domain4,cwb-caasv2:cwb-vppserver,28800,50400,399,524,PRIORITY_HIGH,STATUS_OKAY,../../../../htdocs/projects/aoaws_sysview/vppserver.raw_mm5.html,""
+FLOW_LINE true,1, 72 251, 72 526, 348 526,""
+FLOW_LINE true,1, 451 525, 627 525, 627 252,""
+ANNOTATION false,501,513,0x000000,Dialog-plain-14,"DsFileDist",""
+ANNOTATION false,90,510,0x000000,Dialog-plain-14,"rcp",""
+PROCESS false,LdataWatcher,domain1,cwb-caasv2:cwb-vppserver,250,176,PRIORITY_HIGH,STATUS_OKAY,,""
+PROCESS false,LdataWatcher,domain2,cwb-caasv2:cwb-vppserver,250,274,PRIORITY_HIGH,STATUS_OKAY,,""
+PROCESS false,LdataWatcher,domain3,cwb-caasv2:cwb-vppserver,250,376,PRIORITY_HIGH,STATUS_OKAY,,""
+PROCESS false,LdataWatcher,domain4,cwb-caasv2:cwb-vppserver,250,475,PRIORITY_HIGH,STATUS_OKAY,,""
+FLOW_LINE true,1, 401 199, 401 177, 303 177,""
+FLOW_LINE true,1, 250 201, 250 215, 348 215,""
+FLOW_LINE true,1, 400 298, 400 275, 302 275,""
+FLOW_LINE true,1, 250 300, 250 311, 351 311,""
+FLOW_LINE true,1, 401 400, 401 376, 301 376,""
+FLOW_LINE true,1, 250 402, 250 413, 349 413,""
+FLOW_LINE true,1, 400 499, 400 475, 302 475,""
+FLOW_LINE true,1, 250 501, 250 513, 348 513,""
+FLOW_LINE true,1, 450 226, 540 226,""
+DIAGRAM_END
+TEXT_BOX false,750,275,600,550,0x4090a0,Dialog-plain-12 , ,"""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+ANNOTATION false,202,488,0x000000,Dialog-plain-12,"raw MM5",""
+ANNOTATION false,199,471,0x000000,Dialog-plain-14,"acars",""
+TEXT_BOX true,87,246,110,30,0x60b0b0,Dialog-plain-14 ,radar host,"""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+ANNOTATION false,415,398,0x000000,Dialog-plain-14,"raw radar",""
+ANNOTATION false,413,264,0x000000,Dialog-plain-12,"raw MM5",""
+TEXT_BOX false,629,453,300,150,0x60b0b0,Dialog-plain-12 ,  ,""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+ANNOTATION true,638,401,0x000000,Dialog-bold-18,"Data servers",""
+ANNOTATION false,202,57,0x000000,Dialog-plain-14,"raw ltg",""
+ANNOTATION true,309,470,0x000000,Dialog-plain-14,"acars",""
+ANNOTATION false,877,154,0x000000,Dialog-plain-14,"raw MM5",""
+ANNOTATION true,1000,17,0x000000,Dialog-bold-18,"TAMC",""
+ANNOTATION true,907,599,0x000000,Dialog-plain-14,"All",""
+ANNOTATION false,894,317,0x000000,Dialog-plain-14,"All",""
+ANNOTATION false,877,244,0x000000,Dialog-plain-14,"All",""
+ANNOTATION false,597,52,0x000000,Dialog-plain-14,"AFTN",""
+ANNOTATION false,726,697,0x000000,Dialog-plain-14,"All",""
+ANNOTATION true,648,669,0x000000,Dialog-plain-14,"All",""
+ANNOTATION false,418,594,0x000000,Dialog-plain-14,"All",""
+TEXT_BOX false,566,731,275,235,0x4090a0,Dialog-plain-12 , ,"""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+TEXT_BOX false,109,729,175,235,0x4090a0,Dialog-plain-12 , ,""""""""""""""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+ANNOTATION false,102,623,0x000000,Dialog-bold-18,"CAF",""
+ANNOTATION false,906,484,0x000000,Dialog-plain-14,"All",""
+FLOW_LINE true,1, 609 698, 640 698, 640 757,""
+FLOW_LINE true,1, 512 696, 477 696, 477 753,""
+ANNOTATION true,410,384,0x000000,Dialog-plain-14,"GTS",""
+TEXT_BOX true,88,283,108,30,0x60b0b0,Dialog-plain-14 ,GTS host,"""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+ANNOTATION false,170,273,0x000000,Dialog-plain-14,"GTS",""
+ANNOTATION true,180,172,0x000000,Dialog-plain-14,"CDF",""
+ANNOTATION true,404,434,0x000000,Dialog-plain-14,"CDF",""
+ANNOTATION true,406,447,0x000000,Dialog-plain-14,"CWB sat",""
+TEXT_BOX true,85,167,108,30,0x60b0b0,Dialog-plain-14 ,CDF host,"""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+TEXT_BOX true,92,206,122,30,0x60b0b0,Dialog-plain-14 ,sat jpg host,"""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+ANNOTATION true,187,232,0x000000,Dialog-plain-14,"sat jpg",""
+FLOW_LINE true,1, 60 688, 36 688, 36 791, 59 791,""
+FLOW_LINE true,1, 269 689, 247 689, 247 794, 267 794,""
+ANNOTATION false,238,578,0x000000,Dialog-plain-14,"All",""
+FLOW_LINE true,1, 79 427, 79 480,""
+FLOW_LINE true,1, 100 478, 100 426,""
+TEXT_BOX false,200,350,350,420,0x4090a0,Dialog-plain-18, ,"""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+ANNOTATION false,185,345,0x000000,Dialog-plain-14,"acars",""
+ANNOTATION false,188,391,0x000000,Dialog-plain-12,"raw MM5",""
+FLOW_LINE true,1, 142 284, 234 284,""
+FLOW_LINE true,1, 142 248, 232 248,""
+FLOW_LINE true,1, 154 207, 179 207, 179 227, 232 227,""
+FLOW_LINE true,1, 138 165, 199 165, 199 211, 231 211,""
+FLOW_LINE true,1, 132 73, 259 73, 259 199,""
+ANNOTATION false,182,293,0x000000,Dialog-plain-14,"GTS",""
+TEXT_BOX false,298,315,130,230,0x60b0b0,Dialog-plain-12 ,  ,"""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+FLOW_LINE true,1, 364 58, 477 58,""
+TEXT_BOX false,325,112,76,40,0x4090a0,Dialog-plain-12 ,JWA,"""""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+ANNOTATION false,523,179,0x000000,Dialog-plain-12,"raw GMS5",""
+ANNOTATION false,417,121,0x000000,Dialog-plain-14,"ftp",""
+FLOW_LINE true,1, 508 330, 508 378,""
+FLOW_LINE true,1, 364 411, 478 411,""
+FLOW_LINE true,1, 364 277, 481 277,""
+FLOW_LINE true,1, 575 64, 606 64, 606 377,""
+ANNOTATION false,736,323,0x000000,Dialog-plain-14,"X-mount",""
+FLOW_LINE true,1, 779 497, 931 497,""
+FLOW_LINE true,1, 501 530, 501 568, 219 568, 219 690, 155 690,""
+FLOW_LINE true,1, 527 530, 527 585, 403 585, 403 686, 361 686,""
+FLOW_LINE true,1, 633 530, 633 679, 610 679,""
+FLOW_LINE true,1, 723 530, 723 688, 775 688,""
+FLOW_LINE true,1, 713 531, 713 781, 778 781,""
+FLOW_LINE true,1, 736 530, 736 591, 923 591, 923 706, 952 706,""
+ANNOTATION false,986,582,0x000000,Dialog-plain-12,"MM5 winds",""
+TEXT_BOX false,774,70,250,100,0x60b0b0,Dialog-plain-12 ,  ,"""""""""""''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+ANNOTATION false,591,72,0x000000,Dialog-plain-14,"CAF",""
+FLOW_LINE true,1, 702 379, 702 237, 727 237,""
+FLOW_LINE true,1, 364 114, 435 114, 435 192, 726 192,""
+FLOW_LINE true,1, 727 224, 678 224, 678 377,""
+FLOW_LINE true,1, 645 379, 645 149, 684 149, 684 121,""
+ANNOTATION false,664,135,0x000000,Dialog-plain-14,"CDF",""
+ANNOTATION false,678,156,0x000000,Dialog-plain-14,"CWB sat",""
+ANNOTATION false,793,136,0x000000,Dialog-plain-14,"X-mount",""
+FLOW_LINE true,1, 781 436, 877 436, 877 305, 930 305,""
+FLOW_LINE true,1, 781 467, 891 467, 891 401, 929 401,""
+ANNOTATION false,908,415,0x000000,Dialog-plain-14,"All",""
+ANNOTATION false,894,183,0x000000,Dialog-plain-14,"X-mount",""
+FLOW_LINE true,1, 931 195, 821 195,""
+FLOW_LINE true,1, 573 272, 838 272, 838 146, 933 146,""
+FLOW_LINE true,1, 573 283, 847 283, 847 207, 931 207,""
+FLOW_LINE true,1, 779 412, 859 412, 859 234, 932 234,""
+FLOW_LINE true,1, 549 329, 549 351, 825 351, 825 576, 1028 576, 1028 670,""
+FLOW_LINE true,1, 931 130, 758 130, 758 179,""
+FLOW_LINE true,1, 233 358, 142 358,""
+FLOW_LINE true,1, 142 382, 232 382,""
+FLOW_LINE true,1, 480 484, 284 484, 284 432,""

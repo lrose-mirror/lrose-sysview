@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+<!-- ** Copyright UCAR (c) 1992 - 2012 -->
+<!-- ** University Corporation for Atmospheric Research(UCAR) -->
+<!-- ** National Center for Atmospheric Research(NCAR) -->
+<!-- ** Research Applications Laboratory(RAL) -->
+<!-- ** P.O.Box 3000, Boulder, Colorado, 80307-3000, USA -->
+<!-- ** 2012/9/24 14:23:3 -->
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+
+<project name="sysview" default="compile" basedir="../../../../../../../">
+
+  <!-- ============= -->
+  <!-- Configuration -->
+  <!-- ============= -->
+
+  <!--Import shared build resources -->
+  <property file="src/edu/ucar/rap/ant/build.properties"
+            description="Load common build properties."/>
+  <import file="../../../ant/build.xml"/>
+
+  <!-- Define build properties for this package -->
+  <property name="package.name" value="${ant.project.name}"
+            description="Name of the subpackage"/>
+  <property name="package.dir"  value="edu/ucar/rap/sysview/apps/${package.name}"
+            description="Full package name as a directory path."/>
+
+  <!-- Define source package dependencies -->
+  <filelist id="build.src" dir="${src.dir}" files="
+    edu/ucar/rap/sysview/apps/sysview
+    edu/ucar/rap/sysview/extensions" />
+
+  <!-- Define external jar dependencies which are needed for build -->
+  <filelist id="src.jar" dir="${basedir}" files="
+    ${jai_core.jar}
+    ${jai_codec.jar}
+    ${jdom.jar}
+    ${mail.jar}
+    ${mlibwrapper.jar}
+    ${xmlParserAPIs.jar} " />
+  <!-- Define external jar dependencies which are needed for distribution -->
+  <filelist id="dist.jar" refid="src.jar" />
+
+  <!-- ============= -->
+  <!-- CVS Check-out -->
+  <!-- ============= -->
+
+  <!-- Checks out all needed source packages, jars, and other resources -->
+  <target name="cvs-checkout-all" depends="sysview-checkout-core"
+          description="Checkout everything">
+    <foreach target="cvs-checkout" param="cvs.module">
+      <path>
+        <filelist dir="${src.dir}" files="${package.dir}"/>
+        <filelist refid="dist.jar"/>
+        <filelist refid="build.src" />
+        <filelist files="${jar.sign.keystore}"/>
+      </path>
+    </foreach>
+  </target>
+  <!-- Utility method to support the cvs-checkout target above -->
+  <target name="cvs-checkout" description="interface to ant libraries' version of checkout">
+    <ant antfile="${libraries.build.file}" target="cvs-checkout" inheritall="true">
+      <reference refid="cvs.module"/>
+    </ant>
+  </target>
+
+  <!-- ========= -->
+  <!-- Compiling -->
+  <!-- ========= -->
+
+  <!-- Define the classpath used for compiling -->
+  <path id="build.classpath" description="Classpath needed to compile.">
+    <pathelement location="${build.dir}" />
+    <filelist refid="src.jar"/>
+  </path>
+
+  <!-- Default compilation target -->
+  <target name="compile" depends="init,sysview-core"
+          description="Basic compile">
+    <ant antfile="${libraries.build.file}" target="compile" inheritall="false">
+      <reference refid="build.classpath"/>
+      <property name="build.include" value="${package.dir}/**/*.java" />
+    </ant>
+  </target>
+
+  <!-- ====== -->
+  <!-- Jaring -->
+  <!-- ====== -->
+
+  <!-- Jars up all RAL src code into a single jar file -->
+  <target name="jar" depends="compile" description="Jar up classes for all RAL packages">
+    <ant antfile="${libraries.build.file}" target="jar">
+      <property name="jar.file" value="${dist.dir}/lib/${package.name}.jar" />
+      <!-- property name="jar.includes" value="**" / -->
+      <property name="main.class" value="edu.ucar.rap.sysview.apps.sysview.SysView" />
+      <reference refid="dist.jar"/>
+    </ant>
+  </target>
+
+  <!-- ============ -->
+  <!-- Distribution -->
+  <!-- ============ -->
+
+  <!-- Signs all of the jars in the build/dist/lib directory and moves them -->
+  <!-- to the build/dist/signed directory -->
+  <target name="dist" depends="jar" description="Sign JAR file">
+    <!-- Copy the jars to the dist directory to be signed -->
+    <copy todir="${dist.dir}/lib/" flatten="true" >
+      <filelist refid="dist.jar"/>
+    </copy>
+
+    <ant antfile="${libraries.build.file}" target="signjars" />
+  </target>
+
+  <!-- Tars up all of the signed jars in the build/dist/signed directory -->
+  <target name="tar" depends="dist" description="Creates a giant tarball">
+    <tar tarfile="${dist.dir}/lib/${package.name}.tar" >
+      <tarfileset dir="${dist.dir}/signed/" prefix="${package.name}">
+        <include name="*.jar"/>
+      </tarfileset>
+      <tarfileset dir="${src.dir}/${package.dir}" prefix="${package.name}">
+        <include name="README_RUN"/>
+      </tarfileset>
+    </tar>
+    <move file="${dist.dir}/lib/${package.name}.tar" todir="${dist.dir}/signed" />
+  </target>
+
+</project>

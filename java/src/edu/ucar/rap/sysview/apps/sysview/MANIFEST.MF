@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Class-Path: jdom.jar xmlParserAPIs.jar mail.jar activation.jar jai_core.jar jai_codec.jar
+Main-Class: edu.ucar.rap.sysview.apps.sysview.SysView
+

@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+<!-- ** Copyright UCAR (c) 1992 - 2012 -->
+<!-- ** University Corporation for Atmospheric Research(UCAR) -->
+<!-- ** National Center for Atmospheric Research(NCAR) -->
+<!-- ** Research Applications Laboratory(RAL) -->
+<!-- ** P.O.Box 3000, Boulder, Colorado, 80307-3000, USA -->
+<!-- ** 2012/9/24 14:16:52 -->
+<!-- *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* -->
+<!-- Ant Build Configuration File for the core SysView application code -->
+<!-- This 'appcore' package depends on the 'images' directory and the   -->
+<!--   'jrp' package, but not the 'extensions' package. Everything      -->
+<!--   except 'extensions' is automatically built as part of appcore.   -->
+<project name="appcore" default="compile" basedir="../../../../../../">
+
+  <!-- ============= -->
+  <!-- Configuration -->
+  <!-- ============= -->
+
+  <!--Import shared build resources -->
+  <property file="src/edu/ucar/rap/ant/build.properties"
+            description="Load common build properties."/>
+  <import file="../../ant/build.xml"/>
+
+  <!-- Define build properties for this package -->
+  <property name="package.name" value="${ant.project.name}"
+            description="Name of the subpackage"/>
+  <property name="package.dir"  value="edu/ucar/rap/sysview/${package.name}"
+            description="Full package name as a directory path."/>
+
+  <!-- Define source package dependencies -->
+  <filelist id="build.src" dir="${src.dir}" files="
+    edu/ucar/rap/sysview/appcore
+    edu/ucar/rap/sysview/images
+    edu/ucar/rap/sysview/params
+    edu/ucar/rap/datamap
+    edu/ucar/rap/didss
+    edu/ucar/rap/dsserver
+    edu/ucar/rap/euclid
+    edu/ucar/rap/geometry
+    edu/ucar/rap/graphics
+    edu/ucar/rap/jrp
+    edu/ucar/rap/procview
+    edu/ucar/rap/rapmath
+    edu/ucar/rap/rapplot
+    edu/ucar/rap/util118
+    edu/ucar/rap/xml" />
+
+  <!-- Define external jar dependencies which are needed for build -->
+  <filelist id="src.jar" dir="${basedir}" files="
+    ${jai_core.jar}
+    ${jai_codec.jar}
+    ${jdom.jar}
+    ${mail.jar}
+    ${mlibwrapper.jar}
+    ${xerces.jar}
+    ${xmlParserAPIs.jar} " />
+  <!-- Define external jar dependencies which are needed for distribution -->
+  <filelist id="dist.jar" refid="src.jar" />
+
+  <!-- ============= -->
+  <!-- CVS Check-out -->
+  <!-- ============= -->
+
+  <!-- Checks out all needed source packages, jars, and other resources -->
+  <target name="cvs-checkout-all" depends="zudnik-checkout-all"
+          description="Checkout everything">
+    <foreach target="cvs-checkout" param="cvs.module">
+      <path>
+        <filelist dir="${src.dir}" files="${package.dir}"/>
+        <filelist refid="dist.jar"/>
+        <filelist refid="build.src" />
+        <filelist dir="${src.dir}" files="keystore.rap"/>
+      </path>
+    </foreach>
+  </target>
+  <!-- Utility method to support the cvs-checkout target above -->
+  <target name="cvs-checkout" description="interface to ant libraries' version of checkout">
+    <ant antfile="${libraries.build.file}" target="cvs-checkout" inheritall="true">
+      <reference refid="cvs.module"/>
+    </ant>
+  </target>
+
+  <!-- ========= -->
+  <!-- Compiling -->
+  <!-- ========= -->
+
+  <!-- Define the classpath used for compiling -->
+  <path id="build.classpath" description="Classpath needed to compile.">
+    <pathelement location="${build.dir}" />
+    <filelist refid="src.jar"/>
+  </path>
+
+  <!-- Default compilation target -->
+  <target name="compile" depends="jrp,copy-images"
+          description="Copies resources, then does a basic compile">
+    <ant antfile="${libraries.build.file}" target="compile" inheritall="false">
+      <reference refid="build.classpath"/>
+      <reference refid="src.jar" />
+      <property name="build.include" value="${package.dir}/**/*.java" />
+    </ant>
+  </target>
+
+  <!-- Copies images from image subdirectory to build area for jaring -->
+  <target name="copy-images">
+    <copy todir="${build.dir}/edu/ucar/rap/sysview/images" >
+      <fileset dir="${src.dir}/edu/ucar/rap/sysview/images" >
+        <include name="*.png"/>
+      </fileset>
+    </copy>
+  </target>
+
+</project>

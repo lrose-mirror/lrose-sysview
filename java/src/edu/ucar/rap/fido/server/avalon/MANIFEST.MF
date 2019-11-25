@@ -1,0 +1,6 @@
+Manifest-Version: 1.0
+Created-By: FIDO Server Project
+
+Name: edu/ucar/rap/fido/server/avalon/FIDODataServer.class
+Avalon-Block: true
+
