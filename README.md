@@ -12,6 +12,74 @@ Sysview, running in the background, can also generate images that can
 be made visible via a web page, so that a user does not need to run
 the application to view the state of the system.
 
+## Installing the Java build environment
+
+### Install openjdk
+
+You need to install the openjdk development package for java.
+
+For example, on a RedHat host, run:
+
+```
+  yum install -y java-latest-openjdk
+```
+
+### Install ant
+
+```ant``` is the Java build tool.
+
+Install ant in /usr/local/ant.
+
+The tar file for the linux version 1.10.7 of ant is:
+
+```
+  ~/git/lrose-sysview/java/ext_lib/ant/apache-ant-1.10.7/apache-ant-1.10.7-bin.tar.gz
+```
+
+Generally you would do this as root:
+
+```
+  mkdir -p /usr/local/ant
+  cd /usr/local/ant
+  tar xvfz apache-ant-1.10.7-bin.tar.gz
+  cd apache-ant-1.10.7
+  mv * ..
+  cd ..
+  rmdir apache-ant-1.10.7
+```
+
+### Install ant-contrib
+
+Then install the ant-contrib jar file.
+
+This is:
+
+```
+  ~/git/lrose-sysview/java/ext_lib/ant/ant-contrib-1/ant-contrib-1.0b1.jar
+```
+
+Copy it into /usr/local/ant/lib:
+
+```
+  cp ~/git/lrose-sysview/java/ext_lib/ant/ant-contrib-1/ant-contrib-1.0b1.jar /usr/local/ant/lib
+```
+
+### Set the java build environment
+
+If you use the c-shell, you would set the following in the .cshrc file:
+
+```
+  setenv JAVA_HOME /usr
+  setenv ANT_HOME /usr/local/ant
+```
+
+If you use bash, you would set the following in the .bashrc file:
+
+```
+  export JAVA_HOME=/usr
+  export ANT_HOME=/usr/local/ant
+```
+
 ## Building
 
 Run:
@@ -58,13 +126,5 @@ following directory:
 ```
   cd java/src/edu/ucar/rap/sysview/apps/sysview
   ant cvs-checkout-all
-```
-
-## Installing the Java build environment for sysview
-
-On a RedHat host, run:
-
-```
-  yum install -y java-latest-openjdk
 ```
 
